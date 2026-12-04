@@ -16,7 +16,6 @@
     <meta property="og:image:secure_url" content="https://keerthana2003-74.github.io/angha-weds-alphy/couple.jpeg">
     <meta property="og:image:type" content="image/jpeg">
 
-
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -121,15 +120,6 @@
 <body class="font-sans antialiased selection:bg-sage-200 selection:text-charcoal paper-texture">
     <div class="cream-backdrop" aria-hidden="true"></div>
 
-    <!-- Floating Music Toggle Button -->
-    <button id="music-toggle-btn"
-            type="button"
-            aria-label="Toggle background music"
-            class="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#FAF9F5]/95 border border-sage-300 text-sage-600 shadow-md shadow-sage-200/60 backdrop-blur-sm hover:bg-sage-100 active:scale-95 transition-all">
-        <i id="music-icon" data-lucide="volume-x" class="w-4 h-4"></i>
-        <span id="music-label" class="text-[11px] uppercase tracking-[0.18em] font-semibold">Music Off</span>
-    </button>
-
     <!-- ===================================================================== -->
     <!-- 1. MOBILE-FIRST HERO: FITS ENTIRELY IN ONE PHONE SCREEN (100SVH)      -->
     <!-- ===================================================================== -->
@@ -212,7 +202,7 @@
                         Anagha Biju
                     </h3>
                     <p class="font-serif text-base sm:text-2xl text-charcoal/85 leading-snug">
-                        Daughter of <span class="font-semibold text-charcoal">Biju Varghese</span> <br class="sm:hidden"> &amp; <span class="font-semibold text-charcoal">Liji Varghese</span>
+                        D/o <span class="font-semibold text-charcoal">Biju Varghese</span> <br class="sm:hidden"> &amp; <span class="font-semibold text-charcoal">Liji Varghese</span>
                     </p>
                     <p class="text-[11px] sm:text-sm uppercase tracking-[0.18em] text-sage-500 mt-1.5 font-medium leading-relaxed">
                         Kuruttukulathil (H), Veliyambam (P.O), <br class="sm:hidden"> Pulpally, Wayanad
@@ -236,7 +226,7 @@
                         Alphy George
                     </h3>
                     <p class="font-serif text-base sm:text-2xl text-charcoal/85 leading-snug">
-                        Son of <span class="font-semibold text-charcoal">George Mani</span> <br class="sm:hidden"> &amp; <span class="font-semibold text-charcoal">Bindu George</span>
+                        S/o <span class="font-semibold text-charcoal">George Mani</span> <br class="sm:hidden"> &amp; <span class="font-semibold text-charcoal">Bindu George</span>
                     </p>
                     <p class="text-[11px] sm:text-sm uppercase tracking-[0.18em] text-sage-500 mt-1.5 font-medium leading-relaxed">
                         Madathikunnel (H), Valachira, <br class="sm:hidden"> Kaduthuruthy P.O, Kottayam
@@ -345,7 +335,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 4. EVENT DETAILS & THUMB-FRIENDLY ACTIONS (GOOGLE MAPS + CALENDAR)   -->
+    <!-- 4. EVENT DETAILS & THUMB-FRIENDLY ACTIONS (GOOGLE MAPS)               -->
     <!-- ===================================================================== -->
     <section class="py-10 sm:py-20 px-4 sm:px-6 bg-[#FAF9F5] reveal">
         <div class="max-w-3xl mx-auto">
@@ -403,7 +393,7 @@
 
                 </div>
 
-                <!-- Thumb-Zone Action Buttons -->
+                <!-- Thumb-Zone Action Button -->
                 <div class="mt-6 pt-6 border-t border-sage-200/80 flex flex-col sm:flex-row items-center justify-center gap-3">
                     <a href="https://maps.app.goo.gl/bjZD6cDGHRjBp8169?g_st=aw"
                        target="_blank"
@@ -412,13 +402,6 @@
                         <i data-lucide="navigation" class="w-4 h-4"></i>
                         <span>Open in Google Maps</span>
                     </a>
-
-                    <button id="add-calendar-btn"
-                            type="button"
-                            class="w-full sm:w-auto min-h-[52px] inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl sm:rounded-full bg-sage-100 hover:bg-sage-200 active:scale-[0.98] text-sage-600 border border-sage-300 text-xs uppercase tracking-[0.18em] font-semibold transition-all">
-                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
-                        <span>Add to Calendar</span>
-                    </button>
                 </div>
 
             </div>
@@ -435,7 +418,7 @@
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- JAVASCRIPT: COUNTDOWN, SWIPE GALLERY, CALENDAR & AMBIENT MUSIC        -->
+    <!-- JAVASCRIPT: COUNTDOWN & SWIPE GALLERY                                 -->
     <!-- ===================================================================== -->
     <script>
         lucide.createIcons();
@@ -513,104 +496,6 @@
                         });
                     }
                 });
-            });
-        }
-
-        // 3. Add to Calendar (.ics download for Dec 28, 2026, 12:00 PM IST)
-        const addCalendarBtn = document.getElementById('add-calendar-btn');
-        if (addCalendarBtn) {
-            addCalendarBtn.addEventListener('click', () => {
-                const icsContent = [
-                    'BEGIN:VCALENDAR',
-                    'VERSION:2.0',
-                    'PRODID:-//Save The Date//Engagement//EN',
-                    'BEGIN:VEVENT',
-                    'DTSTART:20261228T063000Z',
-                    'DTEND:20261228T100000Z',
-                    'SUMMARY:Engagement Ceremony - Anagha & Alphy',
-                    'LOCATION:St. George Jacobite Simhasana Cathedral',
-                    'DESCRIPTION:Engagement ceremony of Anagha Biju and Alphy George.',
-                    'END:VEVENT',
-                    'END:VCALENDAR'
-                ].join('\r\n');
-
-                const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = url;
-                link.setAttribute('download', 'Anagha-Alphy-Engagement.ics');
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
-            });
-        }
-
-        // 4. Gentle Ambient Melody (Web Audio API - zero external audio file needed)
-        const musicBtn = document.getElementById('music-toggle-btn');
-        const musicLabel = document.getElementById('music-label');
-        let audioCtx = null;
-        let musicInterval = null;
-        let isPlaying = false;
-
-        const melodyNotes = [261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66];
-        let noteIndex = 0;
-
-        function playSoftNote(freq) {
-            if (!audioCtx) return;
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(freq, now);
-
-            gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.exponentialRampToValueAtTime(0.035, now + 0.15);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-
-            osc.start(now);
-            osc.stop(now + 1.85);
-        }
-
-        function setMusicUI(playing) {
-            musicLabel.innerText = playing ? 'Music On' : 'Music Off';
-            const iconEl = document.getElementById('music-icon');
-            if (iconEl) {
-                iconEl.setAttribute('data-lucide', playing ? 'volume-2' : 'volume-x');
-                lucide.createIcons();
-            }
-        }
-
-        if (musicBtn) {
-            musicBtn.addEventListener('click', async () => {
-                if (!isPlaying) {
-                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                    if (!audioCtx && AudioContextClass) {
-                        audioCtx = new AudioContextClass();
-                    }
-                    if (audioCtx && audioCtx.state === 'suspended') {
-                        await audioCtx.resume();
-                    }
-                    isPlaying = true;
-                    setMusicUI(true);
-                    playSoftNote(melodyNotes[noteIndex % melodyNotes.length]);
-                    noteIndex++;
-                    musicInterval = setInterval(() => {
-                        playSoftNote(melodyNotes[noteIndex % melodyNotes.length]);
-                        noteIndex++;
-                    }, 1250);
-                } else {
-                    isPlaying = false;
-                    setMusicUI(false);
-                    if (musicInterval) {
-                        clearInterval(musicInterval);
-                        musicInterval = null;
-                    }
-                }
             });
         }
     </script>
